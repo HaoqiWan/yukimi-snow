@@ -13,16 +13,16 @@
   &nbsp; · &nbsp; <a href="#ローカルでの実行">ローカルでの実行</a>
 </p>
 
-**週末、どこで滑る？**　行きたい日の列を見れば、新雪が多いスキー場をひと目で見比べられます。
+**YUKIMI は無料・広告なしのオープンソースプロジェクトです。** このサイトは学習と情報交換を目的としています。[MIT ライセンスのコード](LICENSE)で、降雪量の推定や予報データの可視化の仕組みを学べます。
 
 YUKIMI は日本・アメリカ・カナダの **384 か所のスキー場と滑走エリア** をカバーしています。初めて開いたときは 1 か所だけを表示します。**＋ 添加雪场 / Add resort** でスキー場を追加すると、1 行ずつ増えていきます。横に読むと日ごとの変化が、縦に読むと同じ日のスキー場ごとの違いがわかります。
 
 日本語版はこのドキュメントのみです。サイトの表示言語は中国語と英語です。
 
 <p align="center">
-  <a href="https://haoqiwan.github.io/yukimi-snow/?compare=hakkoda,us-palisades,us-mammoth&amp;days=7&amp;level=mid&amp;bars=8h&amp;lang=zh&amp;units=metric"><img width="100%" src="media/compare.jpg" alt="八甲田、パリセーズ・タホ、マンモス・マウンテンの 7 日間の比較。各マスに 1 日の降雪量と 8 時間ごとの棒グラフを表示"></a>
+  <a href="https://haoqiwan.github.io/yukimi-snow/?compare=hakkoda,us-palisades,us-mammoth&amp;days=7&amp;level=mid&amp;bars=8h&amp;lang=en&amp;units=metric"><img width="100%" src="media/compare.en.jpg" alt="八甲田、パリセーズ・タホ、マンモス・マウンテンの 7 日間の比較。各マスに 1 日の降雪量と 8 時間ごとの棒グラフを表示"></a>
   <br>
-  <sub>八甲田 · パリセーズ・タホ · マンモス・マウンテン　｜　2026 年 12 月 29 日撮影。画像をクリックすると最新の予報が開きます。</sub>
+  <sub>八甲田 · パリセーズ・タホ · マンモス・マウンテン　｜　英語表示・メートル法 · 2026 年 12 月 29 日撮影。画像をクリックすると最新の予報が開きます。</sub>
 </p>
 
 ## 週間予報の見方
@@ -39,11 +39,11 @@ YUKIMI は日本・アメリカ・カナダの **384 か所のスキー場と滑
 | 今後 2 週間の傾向 | [15 日間の予報](https://haoqiwan.github.io/yukimi-snow/?compare=ca-whistler,ca-lake-louise,us-palisades&days=15) を開きます。スマートフォンでは横にスクロールできます。8 日目以降の予報は出発前に再確認してください。 |
 
 <p align="center">
-  <a href="https://haoqiwan.github.io/yukimi-snow/?resort=hirafu&amp;days=7"><img src="media/niseko.jpg" width="48%" alt="ニセコの 7 日間の予報。棒グラフは降雪量、折れ線は最高・最低気温"></a>
+  <a href="https://haoqiwan.github.io/yukimi-snow/?resort=hirafu&amp;days=7&amp;bars=8h&amp;lang=en&amp;units=metric"><img src="media/niseko.en.jpg" width="48%" alt="ニセコの 7 日間の予報。棒グラフは降雪量、折れ線は最高・最低気温"></a>
   &nbsp;
-  <a href="https://haoqiwan.github.io/yukimi-snow/?resort=hirafu&amp;days=1&amp;step=8"><img src="media/hourly.jpg" width="48%" alt="ニセコの 8 時間ごとの降雪量、気温、風速、最大瞬間風速"></a>
+  <a href="https://haoqiwan.github.io/yukimi-snow/?resort=hirafu&amp;days=1&amp;step=8&amp;lang=en&amp;units=metric"><img src="media/hourly.en.jpg" width="48%" alt="ニセコの 8 時間ごとの降雪量、気温、風速、最大瞬間風速"></a>
   <br>
-  <sub>ニセコ東急 グラン・ヒラフ · 7 日間の予報と 1 日の時間帯別予報 · 2026 年 12 月 29 日撮影</sub>
+  <sub>ニセコ東急 グラン・ヒラフ · 7 日間の予報と 1 日の時間帯別予報 · 英語表示・メートル法 · 2026 年 12 月 29 日撮影</sub>
 </p>
 
 ## 言語と単位
@@ -59,7 +59,7 @@ YUKIMI は日本・アメリカ・カナダの **384 か所のスキー場と滑
 
 中国語・英語・日本語で検索したり、国や地域で絞り込んだりできます。1 か所だけ表示しているときは、タイトルを選ぶと別のスキー場に切り替わります。選択を残して追加するには「＋ 添加雪场 / Add resort」を、削除するには各行の × を選びます。リストはブラウザーに保存されます。アドレスバーの URL をコピーすると、同じリストを共有できます。
 
-**238 か所**のロゴにはスキー場や運営会社の公式サイトの画像を使用しています。出典を確認できなかった場合は、施設名と所在地を表示します。[ロゴの出典一覧](docs/logo-sources.json) は各画像の入手先を記録したものです。転載や再利用の許諾を示すものではありません。[ブライトンと安比高原を比較する](https://haoqiwan.github.io/yukimi-snow/?compare=brighton,appi&days=7&level=mid&bars=8h&lang=zh&units=metric)
+スキー場名の横に所在地の国旗を表示します。選択画面、比較表、詳細画面で共通のベクター画像を使用し、外部の画像は読み込みません。名前から詳細を開き、「雪场官网 / Resort site」で公式の営業情報をご確認ください。[ブライトンと安比高原の 7 日間を比較する](https://haoqiwan.github.io/yukimi-snow/?compare=brighton,appi&days=7&level=mid&bars=8h&lang=zh&units=metric)
 
 | 地域 | スキー場・エリア数 | 予報を見る |
 | :--- | ---: | :--- |
@@ -74,7 +74,7 @@ YUKIMI は日本・アメリカ・カナダの **384 か所のスキー場と滑
 
 - **0** は降雪の見込みなし、**&lt;0.1** はごくわずかな降雪を示します。
 - **–** はデータ不足、**斜線**はその場所の予報期間外を示します。
-- 保存済みの予報と一部の日付だけが重なる場合は、重なる日付だけを比較します。「预报说明 / Forecast guide」でスキー場ごとの取得時刻と出典を確認できます。
+- 同じ日付の予報があるスキー場だけを比較します。「预报说明 / Forecast guide」でスキー場ごとの取得時刻と出典を確認できます。
 
 </details>
 
@@ -91,15 +91,18 @@ YUKIMI は [Open-Meteo](https://open-meteo.com/en/docs) を通じて [ECMWF IFS]
 | 気温と風速 | 複数日表示では各日の最高・最低気温と日中の最大風速、時間帯別表示では各時間帯の開始時の気温と時間帯内の最大風速を表示します。 |
 
 > [!NOTE]
-> 新雪の数値はこれから降る雪の量を示します。実際の積雪の深さは、雪の圧縮や風、融雪によって変化します。山間部では隣り合う斜面の違いが予報に反映されないことがあります。リフトの運行状況は各スキー場の公式情報をご確認ください。過去の予報が表示された場合は、取得した年と日時をご確認ください。お出かけ前には現地の気象警報と雪崩情報もご確認ください。
+> **このサイトの情報だけで安全を判断しないでください。** モデルによる予想降雪量は、実測の積雪深と大きく異なる場合があります。予報の対象日とデータの取得日時を確認してください。お出かけ前には現地の公的機関による気象警報や雪崩情報、各スキー場のコースやリフトの営業情報をご確認ください。
+>
+> 予報の正確性、完全性、適時性は保証していません。適用法令で認められる範囲において、運営者は当サイトの情報の利用や、その情報に基づく判断によって生じた損害について責任を負いません。
 
 <details>
 <summary><strong>計算例・雪水比・更新頻度</strong></summary>
 
 - **モデルごとの差**　3 つのモデルがそれぞれ 6、10、22 cm と予測した場合、表示は 10 cm です。3 つ目のモデルで 1 時間分が欠測なら、残る 2 つの中央値は 8 cm です。時間帯ごとの中央値を合計しても 1 日の値と一致しないことがあります。
 - **雪水比**　初期設定は API と同じ 7 対 1 で、水に換算した降水量 10 mm を新雪 7 cm として扱います。「预报说明 / Forecast guide」で 10 対 1 または 15 対 1 に切り替えると、同じ水量でも雪の厚さがどのくらい変わるかを比較できます。
-- **時差と標高**　UTC の時系列を現地時間で区切ります。夏時間が切り替わる日の長さは 23 時間または 25 時間です。各スキー場の 3 つの標高で予報を取得し、標高差は主に気温の推定に反映されます。
-- **更新とキャッシュ**　現地の当日に取得した 30 分以内のキャッシュを優先します。ページを表示している間は 10 分ごとに更新の必要性を確認します。手動更新も可能です。画面の時刻はデータの取得時刻です。取得に失敗した場合は、キャッシュまたはサイトに同梱した過去の予報を表示します。
+- **時差と標高**　UTC の時系列を現地時間で区切ります。夏時間が切り替わる日の長さは 23 時間または 25 時間です。山頂・中腹・山麓から選択できます。標高差は主に気温の推定に反映されます。
+- **データの取得**　ブラウザーは有効なキャッシュを再利用し、選択した標高に限って、必要に応じて 7 日分または 15 日分のデータを取得します。同じ組み合わせの予報モデルを使うスキー場は、まとめてリクエストします。
+- **更新とキャッシュ**　現地の当日に取得した 30 分以内のキャッシュを優先します。ページを表示している間は 10 分ごとに更新の必要性を確認します。手動更新も可能です。画面の時刻はデータの取得時刻です。更新に失敗した場合は、スキー場の現地時間で当日に取得し、取得から 6 時間未満の予報だけを出典とともに表示します。条件を満たすデータがない場合は、予報を利用できない旨を表示します。
 
 </details>
 
@@ -128,20 +131,22 @@ npm test
 | [timeline.js](docs/timeline.js) | 各地の日付の整列、夏時間終了時の重複時刻の処理、共通の降雪量目盛りの計算 |
 | [locale.js](docs/locale.js) · [locations.js](docs/locations.js) | 中国語・英語の画面表示、地域名、スキー場の注記 |
 | [units.js](docs/units.js) | メートル法の元の値を保持し、表示時に換算 |
-| [logos.js](docs/logos.js) · [出典](docs/logo-sources.json) | スキー場の ID とローカルのロゴ画像の対応付け |
-| [store.js](docs/store.js) | キャッシュ、オンライン更新、過去の予報の読み込み |
+| [store.js](docs/store.js) | リクエストの一括処理、キャッシュの再利用、予報の有効期限の確認 |
 | [app.js](docs/app.js) | 日別・時間帯別グラフの描画、スキー場一覧の管理、詳細画面への移動 |
 | [engine.test.mjs](checks/engine.test.mjs) | 標高別の計 1,152 地点、日付の境界、モデル欠測、降雪量計算の検証 |
 | [timeline.test.mjs](checks/timeline.test.mjs) | 8 時間の区切り、年越し、時差、過去の予報、欠測、共通目盛りの検証 |
-| [units.test.mjs](checks/units.test.mjs) · [display.test.mjs](checks/display.test.mjs) | 単位換算、英語地名、ロゴの対応関係の検証 |
+| [store.test.mjs](checks/store.test.mjs) | リクエストの一括処理、キャッシュの再利用、期限切れの予報の処理の検証 |
+| [units.test.mjs](checks/units.test.mjs) · [display.test.mjs](checks/display.test.mjs) | 単位換算と英語の地名の検証 |
 
-GitHub Pages で `main` ブランチの `/docs` を公開しています。ブラウザーが直接気象データを取得するため、予報の更新時にサイトを再デプロイする必要はありません。同梱の [過去の予報](docs/seed) は 2026 年 12 月 29 日に取得し、[pack.mjs](checks/pack.mjs) でグループごとに圧縮したものです。
+GitHub Pages で `main` ブランチの `/docs` を公開しています。ブラウザーが直接気象データを取得するため、予報の更新時にサイトを再デプロイする必要はありません。同梱の [過去の予報](docs/seed) は 2026 年 12 月 29 日に取得し、[pack.mjs](checks/pack.mjs) でグループごとに圧縮したもので、オフラインテストに使用します。
 
 </details>
 
-## データとクレジット
+## ライセンスとデータの出典
 
-気象データは [Open-Meteo](https://open-meteo.com/) と各気象機関から提供され、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) に基づいて利用しています。YUKIMI は時間帯別の集計、複数モデルの統合、単位換算を行っています。無料 API の利用は非商用プロジェクトに限られます。[利用規約](https://open-meteo.com/en/terms) をご確認ください。
+**コード**　[MIT ライセンス](LICENSE)に基づき、コードの複製、変更、再配布、商用利用が可能です。ソフトウェアの複製物やその重要な部分には、著作権表示と許諾表示を含めてください。第三者のデータ、サービス、商標にはそれぞれの条件が適用されます。詳しくは[第三者の権利に関する注意事項](THIRD_PARTY_NOTICES.md)をご覧ください。
+
+**気象データ**　[Open-Meteo](https://open-meteo.com/) と各気象機関のデータを [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) に基づいて利用しています。YUKIMI は時間帯別の集計、複数モデルの統合、単位換算を行っています。[Open-Meteo の利用規約](https://open-meteo.com/en/terms)により、無料 API の利用は非商用に限られます。広告掲載、定額課金などの商用利用には、その用途を認めているデータサービスをお使いください。
 
 スキー場情報は各スキー場の公式サイト、[SnowJapan](https://www.snowjapan.com/)、[Hakuba Valley](https://www.hakubavalley.com/)、[志賀高原](https://www.shigakogen-ski.or.jp/)、[Ski Utah](https://www.skiutah.com/resorts)、[Ski California](https://skicalifornia.org/resorts)、[PNSAA](https://pnsaa.org/membership/member-resorts/)、[Ski Idaho](https://www.skiidaho.us/resorts/faq)、[CWSAA](https://cwsaa.org/cwsaa-members/bc-yukon-alpine-nordic-division/) を参照しています。
 
@@ -151,6 +156,6 @@ GitHub Pages で `main` ブランチの `/docs` を公開しています。ブ�
 
 [スキー場データベース](docs/catalog.js)は [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) で提供しています。
 
-各スキー場のロゴと商標はそれぞれの権利者に帰属し、スキー場の識別に使用しています。YUKIMI は独立したプロジェクトです。
+**独立性とプライバシー**　YUKIMI は独立したプロジェクトです。掲載したスキー場との提携や協賛関係はありません。施設名は識別のために掲載しており、商標は各権利者に帰属します。設定と予報のキャッシュはブラウザーに保存されます。[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) はアクセス元の IP アドレスを記録します。ブラウザーは選択したスキー場の座標と標高を [Open-Meteo](https://open-meteo.com/en/terms) に送信します。同社が IP アドレスやリクエストを記録する場合があります。
 
 <p align="center"><a href="https://haoqiwan.github.io/yukimi-snow/"><strong>YUKIMI で次の雪をチェック ↗</strong></a></p>

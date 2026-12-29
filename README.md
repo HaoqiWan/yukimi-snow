@@ -13,7 +13,7 @@
   &nbsp; · &nbsp; <a href="#本地运行">本地运行</a>
 </p>
 
-**周末去哪滑？先选日子，再看哪座山的新雪最多。**
+**YUKIMI 是免费、无广告的公益开源项目。** 本站仅供学习交流，项目代码采用 [MIT 许可证](LICENSE)，可用于研究雪量估算与数据可视化。
 
 YUKIMI 把日本、美国和加拿大 **384 个雪场及滑区** 的预报放在同一张图里。第一次打开只显示一个雪场。点 **＋ 添加雪场**，每加一个就多一行。横着看一座山哪天雪大，竖着看同一天哪座山雪多。
 
@@ -59,7 +59,7 @@ YUKIMI 把日本、美国和加拿大 **384 个雪场及滑区** 的预报放在
 
 可以用中文、英文或日文搜索，也可以按国家和地区筛选。点单场标题可换一座山，点「＋ 添加雪场」保留已有选择，点行尾的 × 移除。列表保存在当前浏览器中。选好后，复制地址栏链接就能分享同一组雪场。
 
-已为 **238** 个雪场及滑区配上来自雪场、滑雪区或运营方官网的标志。暂未核实的只显示名称和地点。[标志来源清单](docs/logo-sources.json)记录了图片出处，不能作为转载授权。可查看 [Brighton 和 APPI 的对比](https://haoqiwan.github.io/yukimi-snow/?compare=brighton,appi&days=7&level=mid&bars=8h&lang=zh&units=metric)。
+雪场名称旁用国旗标出所在国家。添加雪场、对比和单场详情均使用本地矢量图，无需加载外部图片。点名称查看详情，点「雪场官网」核对开放信息。试试 [Brighton 和 APPI 的七日对比](https://haoqiwan.github.io/yukimi-snow/?compare=brighton,appi&days=7&level=mid&bars=8h&lang=zh&units=metric)。
 
 | 地区 | 雪场及滑区 | 直接查看预报 |
 | :--- | ---: | :--- |
@@ -74,7 +74,7 @@ YUKIMI 把日本、美国和加拿大 **384 个雪场及滑区** 的预报放在
 
 - **0** 表示预计无新雪，**&lt;0.1** 表示有微量降雪。
 - **–** 表示该项数据不足，**斜纹**表示该时段超出了当地预报范围。
-- 只有部分日期能和历史快照对应时，只比较重叠的日期。点「预报说明」可查各雪场的获取时间和来源。
+- 只有预报日期重叠的雪场才参与当天的比较。点「预报说明」可查各雪场的获取时间和来源。
 
 </details>
 
@@ -91,15 +91,18 @@ YUKIMI 通过 [Open-Meteo](https://open-meteo.com/en/docs) 获取 [ECMWF IFS](ht
 | 气温与风速 | 多日图显示全天高低温和日间最大风速。分时图显示时段起点的气温和时段内的最大风速。 |
 
 > [!NOTE]
-> 新雪指预计落下的雪量，实际雪深还会受压实、风吹和融化影响。山地格点预报可能无法区分相邻雪坡。缆车开停以雪场公告为准。如显示历史快照，请核对年份和获取时间。出行前另查当地气象预警和雪崩公报。
+> **请勿仅凭本站内容做出安全决策。** 新雪量为模型估算，与实测雪深可能相差很大。请核对预报日期和获取时间。出行前请查当地官方气象预警、雪崩公报及雪场的雪道和缆车公告。
+>
+> 本站不保证预报准确、完整或及时。在适用法律允许的范围内，项目维护者不对使用或依赖本站内容造成的损失承担责任。
 
 <details>
 <summary><strong>计算示例、雪水比和更新频率</strong></summary>
 
 - **模式差异**　例如三套模式分别报 6、10、22 cm，页面显示 10 cm。若第三套缺少一小时，剩下两套的中位数为 8 cm。各时段的中位数相加可能与全天结果不同。
 - **雪水比**　默认沿用接口的 7∶1，即 10 mm 雪水当量折合 7 cm 新雪。可在「预报说明」中切换到 10∶1 或 15∶1，对比相同水量在不同假设下的厚度。
-- **时区与海拔**　从 UTC 时间轴按雪场时区切分，夏令时切换日可能有 23 或 25 小时。每个雪场查询三个参考海拔，海拔差异主要影响气温估算。
-- **更新与缓存**　浏览器优先复用当地当天 30 分钟内的缓存。页面可见时每 10 分钟检查一次，也可手动刷新。页面时间指获取时间。在线请求失败时显示带时间的缓存或随站发布的历史快照。
+- **时区与海拔**　从 UTC 时间轴按雪场时区切分，夏令时切换日可能有 23 或 25 小时。可选山顶、山腰和山脚。海拔差异主要影响气温估算。
+- **按需获取**　浏览器优先复用有效缓存，只为选中的海拔请求所需的 7 日或 15 日数据。使用同一组预报模式的雪场会合并请求。
+- **更新与缓存**　缓存需在雪场当地当天获取且未满 30 分钟。页面可见时每 10 分钟检查一次，也可手动刷新。页面时间指获取时间。在线请求失败时，只显示雪场当地当天获取且未满 6 小时的预报，并标明来源。没有符合条件的数据时，页面会提示预报暂不可用。
 
 </details>
 
@@ -128,20 +131,22 @@ npm test
 | [timeline.js](docs/timeline.js) | 对齐各地日期、处理夏令时重复小时、计算全图共用的雪量刻度 |
 | [locale.js](docs/locale.js) · [locations.js](docs/locations.js) | 中英文界面、地区名与雪场备注 |
 | [units.js](docs/units.js) | 保留原始公制数值，仅在显示时换算 |
-| [logos.js](docs/logos.js) · [来源](docs/logo-sources.json) | 将雪场编号映射到本地标志图片 |
-| [store.js](docs/store.js) | 缓存、在线刷新和历史快照读取 |
+| [store.js](docs/store.js) | 合并请求、复用缓存和检查预报时效 |
 | [app.js](docs/app.js) | 绘制逐日与分时图、管理雪场列表和详情导航 |
 | [engine.test.mjs](checks/engine.test.mjs) | 校验 1,152 个海拔点、时区边界、模式缺失和新雪计算 |
 | [timeline.test.mjs](checks/timeline.test.mjs) | 校验八小时分段、跨年、跨时区、旧快照、缺测和统一刻度 |
-| [units.test.mjs](checks/units.test.mjs) · [display.test.mjs](checks/display.test.mjs) | 校验单位换算、英文地名和标志映射 |
+| [store.test.mjs](checks/store.test.mjs) | 校验请求合并、缓存复用及过期数据处理 |
+| [units.test.mjs](checks/units.test.mjs) · [display.test.mjs](checks/display.test.mjs) | 校验单位换算和英文地名 |
 
-GitHub Pages 从 `main` 分支的 `/docs` 目录发布。浏览器直接请求气象数据，更新在线预报无需重新部署网站。仓库内的 [历史快照](docs/seed) 采集于 2026 年 12 月 29 日，由 [pack.mjs](checks/pack.mjs) 按组压缩。
+GitHub Pages 从 `main` 分支的 `/docs` 目录发布。浏览器直接请求气象数据，更新在线预报无需重新部署网站。仓库内的 [历史快照](docs/seed) 采集于 2026 年 12 月 29 日，由 [pack.mjs](checks/pack.mjs) 按组压缩，供离线测试使用。
 
 </details>
 
-## 数据与署名
+## 许可与数据来源
 
-气象数据由 [Open-Meteo](https://open-meteo.com/) 及其上游气象机构提供，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。YUKIMI 进行了时段汇总、模式聚合和单位换算。免费接口用于非商业项目，另见[使用条款](https://open-meteo.com/en/terms)。
+**项目代码**　[MIT 许可证](LICENSE)允许复制、修改、分发和商业使用项目代码。提供代码副本或其中的实质性部分时，请保留版权声明和许可声明。第三方数据、服务及商标另有适用条款，详见[第三方声明](THIRD_PARTY_NOTICES.md)。
+
+**气象数据**　数据来自 [Open-Meteo](https://open-meteo.com/) 及其上游气象机构，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。YUKIMI 进行了时段汇总、模式聚合和单位换算。根据 [Open-Meteo 服务条款](https://open-meteo.com/en/terms)，免费接口仅限非商业用途。展示广告、收取订阅费或开展其他商业活动时，请使用允许相应用途的数据服务。
 
 雪场信息参考各雪场官网、[SnowJapan](https://www.snowjapan.com/)、[Hakuba Valley](https://www.hakubavalley.com/)、[志贺高原](https://www.shigakogen-ski.or.jp/)、[Ski Utah](https://www.skiutah.com/resorts)、[Ski California](https://skicalifornia.org/resorts)、[PNSAA](https://pnsaa.org/membership/member-resorts/)、[Ski Idaho](https://www.skiidaho.us/resorts/faq) 和 [CWSAA](https://cwsaa.org/cwsaa-members/bc-yukon-alpine-nordic-division/)。
 
@@ -151,6 +156,6 @@ GitHub Pages 从 `main` 分支的 `/docs` 目录发布。浏览器直接请求�
 
 [雪场目录](docs/catalog.js)按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
 
-雪场标志及商标归各自权利人所有，仅用于识别雪场。YUKIMI 是独立项目。
+**独立性与隐私**　YUKIMI 独立运营，与所列雪场无隶属、合作或赞助关系。雪场名称仅用于识别，商标权归各自权利人所有。偏好与预报缓存保存在浏览器本地。[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) 记录访问 IP。浏览器向 [Open-Meteo](https://open-meteo.com/en/terms) 发送所选雪场的坐标与海拔，服务方可能记录 IP 和请求日志。
 
 <p align="center"><a href="https://haoqiwan.github.io/yukimi-snow/"><strong>回到 YUKIMI，查下一场雪 ↗</strong></a></p>

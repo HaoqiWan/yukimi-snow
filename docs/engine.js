@@ -1,4 +1,4 @@
-import {ids,western,num,HOUR,vars,dateAt,epoch,local} from './weather.js?v=2';
+import {ids,western,num,HOUR,vars,dateAt,epoch,local} from './weather.js?v=5';
 export function median(xs) {
   const good=xs.filter(num).sort((a,b)=>a-b);
   const n=good.length;

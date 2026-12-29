@@ -1,5 +1,5 @@
-import {dateAt,num} from './weather.js?v=2';
-import {max} from './engine.js?v=2';
+import {dateAt,num} from './weather.js?v=5';
+import {max} from './engine.js?v=5';
 
 // A null cell is outside that resort's window. A cell with snow:null is a
 // forecast period without a complete snowfall estimate. Zero is valid snow.

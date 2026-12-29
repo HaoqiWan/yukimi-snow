@@ -1,15 +1,16 @@
-import {api,levels,names,local,num,HOUR,short,pts,western,country} from './weather.js?v=2';
-import {series,max,min} from './engine.js?v=2';
-import {dailyTimeline,hourlyTimeline,snowPercent,splitEight} from './timeline.js?v=4';
+import {api,levels,names,local,num,dateAt,short,pts,western,country} from './weather.js?v=5';
+import {series,max,min} from './engine.js?v=5';
+import {dailyTimeline,hourlyTimeline,snowPercent,splitEight} from './timeline.js?v=5';
 import {resorts} from './catalog.js?v=2';
+import {flag,flagSymbols} from './flags.js?v=5';
 import {icon,weather} from './icons.js?v=4';
-import {read,save,entry,load,fresh} from './store.js?v=2';
-import {en,t,changeLanguage,applyLanguage,resortName} from './locale.js?v=4';
+import {read,save,entry as cachedEntry,load,fresh} from './store.js?v=5';
+import {en,t,changeLanguage,applyLanguage,resortName} from './locale.js?v=5';
 import {placeEn,noteEn} from './locations.js?v=4';
 import {unitSystem} from './units.js?v=4';
-import {resortLogo} from './logos.js?v=4';
 
 applyLanguage();
+document.body.insertAdjacentHTML('afterbegin',flagSymbols);
 const $=q=>document.querySelector(q);
 document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 const lookup=new Map(resorts.map(r=>[r.id,r]));
@@ -54,14 +55,22 @@ const labelTime=(r,ts)=>md(local(r,ts))+' '+local(r,ts).slice(11,16)+' '+short(r
 const btn=(key,value,label,sel)=>`<button data-${key}="${value}" aria-pressed="${sel===value}">${label}</button>`;
 const note=r=>r.note?`<span class="advice">${t(r.note,noteEn(r.note))}</span>`:'';
 const place=s=>en?placeEn(s):s;
+const flagFor=r=>flag(country(r),place(country(r)));
 const localLabel=r=>['盐湖城','白马山谷','志贺高原','太浩湖','温哥华周边','温哥华岛','卑诗省内陆','卑诗省北部','加州'].includes(r.region)?r.region:r.place.replace('不列颠哥伦比亚省','卑诗省');
 const locationName=r=>place(localLabel(r));
 const elevation=r=>height(pts(r)[level][2]);
+// The day picker may jump straight into the second week.
+function horizon(){
+ if(mode===15)return 15;
+ if(mode===1&&date&&shown().some(r=>date>=dateAt(local(r).slice(0,10),7)))return 15;
+ return 7;
+}
+const entry=r=>cachedEntry(r,level,horizon());
 const gridCache=new WeakMap();
 function forecast(r){
  const data=entry(r).data;
  if(!data)return null;
- const row=data.raw[level],old=gridCache.get(row);
+ const row=data.raw[0],old=gridCache.get(row);
  if(old&&old.ratio===ratio)return old.s;
  const s=series(row,r,data.ts,ratio);
  gridCache.set(row,{ratio,s});
@@ -133,7 +142,7 @@ function list(){
  function rank(r){return [r.name,r.en].some(x=>clean(x)===q)?0:[r.name,r.en].some(x=>clean(x).startsWith(q))?1:2}
  $('#choices').innerHTML=`<div class="count">${all.length} ${t('个雪场及滑区',all.length===1?'resort':'resorts')}</div>`+all.map(r=>{
   const used=selected.includes(r);
-  return `<button data-pick="${r.id}" ${used?'disabled':''}>${resortLogo(r)}<span class="choice-name">${resortName(r)} ${note(r)}<small>${en?place(country(r)):r.en} · ${locationName(r)}</small></span><span class="resultAction">${used?t('已添加','Added'):replacing?t('切换','Switch'):icon('plus')}</span></button>`;
+  return `<button data-pick="${r.id}" ${used?'disabled':''}><span class="flag-slot">${flagFor(r)}</span><span class="choice-name">${resortName(r)} ${note(r)}<small>${en?place(country(r)):r.en} · ${locationName(r)}</small></span><span class="resultAction">${used?t('已添加','Added'):replacing?t('切换','Switch'):icon('plus')}</span></button>`;
  }).join('')+(!all.length?'<p class="blank">'+t('未找到雪场，试试其他名称或地区。','No matches. Try a different name or region.')+'</p>':'');
  $('#choices').scrollTop=0;
 }
@@ -159,7 +168,7 @@ function hero(){
   `<button data-switch title="${change}" aria-label="${change} · ${name}">${name} ${icon('down')}</button>${note(r)}`;
  const subtitle=multi()?`<div class="metrics" role="group" aria-label="${t('对比指标','Compare')}">
   ${Object.keys(metrics).filter(k=>k!=='night'||mode!==1).map(k=>btn('metric',k,metricName(k)+'<small>'+metrics[k].unit+'</small>',field())).join('')}</div>`:
-  `<div class="subtitle"><span>${icon('pin')}${place(country(r))} · ${locationName(r)}</span>${en?'':`<span class="english">${r.en}</span>`}</div>`;
+  `<div class="subtitle"><span>${flagFor(r)}${place(country(r))} · ${locationName(r)}</span>${en?'':`<span class="english">${r.en}</span>`}</div>`;
  return `<div class="hero">${back}
   <h1 class="${!multi()&&name.length>(en?19:7)?'long':''}">${title}</h1>${subtitle}
   ${multi()?'':`<a class="official" href="${r.lift}" target="_blank" rel="noopener">${icon('lift')}${t('雪场官网','Resort site')}${icon('external')}</a>`}
@@ -199,7 +208,7 @@ function modelDetails(d){
 const label=(symbol,title,unit='')=>`<div class="label">${icon(symbol)}<span>${title}${unit?` <small>${unit}</small>`:''}</span></div>`;
 function headerRow(columns,active){
  const m=metrics[field()];
- const head=multi()?label(m.symbol,m.name,m.unit):mode===1?label('time',t('当地时间','Local')):label('calendar',t('日期','Date'));
+ const head=multi()?label(m.symbol,m.name,m.unit):mode===1?label('time',t('时段','Time')):label('calendar',t('日期','Date'));
  const today=new Set(active.map(r=>local(r).slice(0,10)));
  return `<div class="grid dates">${head}${columns.map((col,j)=>{
   if(mode===1)return `<span data-col="${j}">${pad(col.hour)}${col.occurrence>1?'②':''}<small>${step===1?':00':'–'+pad(col.end)}</small></span>`;
@@ -211,7 +220,7 @@ function resortLabel(r){
  const name=resortName(r),remove=t('移除','Remove ')+name;
  return `<div class="resort">
   <button class="resort-name" data-resort="${r.id}" title="${name} · ${t('详情','Details')}">
-   ${resortLogo(r)}<span class="identity"><strong>${name}${icon('arrow')}</strong>
+   <span class="flag-slot">${flagFor(r)}</span><span class="identity"><strong>${name}${icon('arrow')}</strong>
    <small>${locationName(r)} · ${elevation(r)}</small>${note(r)}</span>
   </button>
   <button class="remove" data-remove="${r.id}" aria-label="${remove}" title="${remove}">${icon('close')}</button>
@@ -341,6 +350,9 @@ function renderPreferences(){
 function render(reset=false){
  tip.hidden=true;
  const active=shown(),latest=active.map(r=>entry(r));
+ // Midnight or a change of region can invalidate a previously visible slot.
+ const empty=active.filter((r,i)=>!latest[i].data&&!latest[i].loading&&!latest[i].error);
+ if(empty.length)load(empty,level,horizon(),onData);
  const loading=latest.some(v=>v.loading);
  const first=active[0],time=entry(first).data?.ts;
  const old=$('.scroll'),left=old?.scrollLeft,top=old?.scrollTop,expanded=$('#models')?.open;
@@ -355,34 +367,35 @@ function render(reset=false){
  $('#time').textContent=loading?t('更新中','Updating'):multi()?t('刷新预报','Refresh'):time?local(first,time).slice(11)+' '+short(first):t('重新获取','Retry');
  $('#tz').textContent=multi()||!time?t('雪场当地时间','Local resort time'):t(labelTime(first,time)+' 获取','Fetched '+labelTime(first,time));
  const stale=active.filter(r=>{
-  const {data,error,origin}=entry(r);
-  return data&&(error||origin==='内置预报'||!fresh(r,data,6*HOUR));
+  const {data,error}=entry(r);
+  return data&&(error||!fresh(r,data));
  });
  const warnings=[];
  if(stale.length){
   const r=stale[0],ts=entry(r).data.ts;
   const same=stale.every(s=>labelTime(s,entry(s).data.ts)===labelTime(r,ts));
   const who=stale.length===1?resortName(r):stale.length+t(' 个雪场',' resorts');
-  warnings.push(who+' · '+(same?local(r,ts).replace('T',' ')+' '+short(r)+' ':'')+t('历史快照','Saved forecast'));
+  warnings.push(who+' · '+(same?local(r,ts).replace('T',' ')+' '+short(r)+' ':'')+t('上次预报','Saved forecast'));
  }
  if(ratio!==7)warnings.push(t('雪水比 ','Snow ratio ' )+ratio+'∶1');
  $('#notice').hidden=!warnings.length;
  $('#notice').innerHTML=warnings.join(' · ')+' <button data-dialog="method">'+t('查看说明','Details')+'</button>';
  $('#ratios').innerHTML=[7,10,15].map(i=>btn('ratio',i,i+'∶1'+(i===7?t(' 默认',' default'):''),ratio)).join('');
- $('#raw').href=api([first]);
+ $('#raw').href=api([first],level,horizon());
  $('#raw').textContent=t('查看'+first.name+'的原始预报','Raw forecast for '+first.en);
  $('#origin').textContent=active.map(r=>{
   const v=entry(r);
-  const origin=t(v.origin,{'内置预报':'Snapshot','缓存':'Cache','在线更新':'Online'}[v.origin]||'');
+  const origin=t(v.origin,{'缓存':'Cache','在线更新':'Online'}[v.origin]||'');
   return v.data?resortName(r)+' · '+local(r,v.data.ts).replace('T',' ')+' '+short(r)+' '+origin:'';
  }).filter(Boolean).join(' / ');
  document.title=(multi()?t('我的雪场','My resorts'):resortName(current))+' · YUKIMI';
 }
-function onData(r){
- if(shown().includes(r))render();
+function onData(resorts){
+ const active=shown();
+ if(resorts.some(r=>active.includes(r)))render();
 }
 function request(force=false,reset=false){
- shown().forEach(r=>load(r,onData,force));
+ load(shown(),level,horizon(),onData,force);
  render(reset);
 }
 function showDetails(r){
@@ -394,18 +407,21 @@ function backToList(){
  current=selected[0];
 }
 document.addEventListener('change',e=>{
- if(e.target.id==='level'){level=+e.target.value;remember();render();updateAddress()}
- if(e.target.id==='dayChoice'){date=e.target.value;render();updateAddress()}
+ if(e.target.id==='level'){level=+e.target.value;remember();request();updateAddress()}
+ if(e.target.id==='dayChoice'){date=e.target.value;request();updateAddress()}
 });
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b||b.disabled)return;
  const d=b.dataset;
- if('dialog' in d){$('#method').showModal();return}
+ if('dialog' in d){
+  const panel=d.dialog==='about'?$('#about'):$('#method');
+  panel.showModal();panel.scrollTop=0;return;
+ }
  if('close' in d){b.closest('dialog').close();return}
  if('add' in d||'switch' in d){openPicker('switch' in d);return}
  if('country' in d){activeCountry=d.country;area='';$('#query').value='';renderFilters();list();return}
- if('retry' in d){load(lookup.get(d.retry),onData,true);render();return}
+ if('retry' in d){load([lookup.get(d.retry)],level,horizon(),onData,true);render();return}
  if(b.id==='language'){changeLanguage();renderPreferences();render();updateAddress();return}
  if('units' in d){
   units=d.units;
@@ -461,7 +477,7 @@ document.addEventListener('click',e=>{
  if('ratio' in d)ratio=+d.ratio;
  if('metric' in d)metric=d.metric;
  remember(changed);
- if(fetchNew)request(false,reset);else render(reset);
+ if(fetchNew||reset||'shift' in d)request(false,reset);else render(reset);
  updateAddress(drill);
  if(reset)window.scrollTo({top:0,behavior:'instant'});
  if(e.detail===0){

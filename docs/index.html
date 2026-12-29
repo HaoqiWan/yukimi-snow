@@ -6,12 +6,20 @@
 <meta name="theme-color" content="#f4f8fc">
 <title>YUKIMI</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="preload" as="font" href="fonts/Nunito.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="preload" as="image" href="alpine.svg">
 </head>
 <body class="starting">
 <header><div class="shell top">
-  <button class="brand" id="home" aria-label="YUKIMI 首页"><img src="mark.svg" width="42" height="42" alt=""><b>YUKIMI</b></button>
+  <button class="brand" id="home" aria-label="YUKIMI 首页"><img src="mark.svg" width="42" height="42" alt=""><b>YUKIMI</b><svg class="wordmark" viewBox="0 0 245 66" aria-hidden="true"><g fill="#1164e9" transform="translate(13 3) skewX(-11)">
+ <path d="M1 11Q-2 4 5 3Q10 1 13 7L20 22Q26 9 33 3Q37-1 42 2Q46 5 42 10L26 32Q26 42 24 53Q23 59 16 57Q11 56 12 50L13 33Q6 23 1 11Z"/>
+ <path d="M45 12Q46 6 53 7Q58 8 57 14L55 35Q54 45 61 44C70 43 69 22 72 11Q73 5 79 6Q85 6 84 13C83 33 84 54 61 55Q39 56 42 34Z"/>
+ <path d="M90 11Q91 5 97 6Q103 6 102 13L101 25Q110 15 120 7Q126 2 130 7Q134 11 129 16L111 31L127 47Q134 55 129 58Q125 61 118 56L99 39L98 50Q97 56 91 55Q85 55 86 49Z"/>
+ <path d="M136 12C137 5 150 4 149 12L146 49Q145 56 138 55Q132 55 133 49Z"/>
+ <path d="M155 50L160 10Q161 4 168 5Q173 5 175 11L182 30L194 8Q196 3 202 4Q208 4 208 11L209 48Q209 54 202 54Q197 54 196 48L195 27L186 43Q180 52 175 43L169 27L166 50Q165 56 160 55Q154 55 155 50Z"/>
+ <path d="M218 10Q219 5 225 5Q231 5 230 12L227 48Q226 55 220 54Q213 54 214 48Z"/>
+</g></svg></button>
   <div class="meta">
     <button aria-label="预报说明" id="guide" data-dialog="method"><i data-icon="info"></i><span>预报说明</span></button>
     <button id="refresh" aria-label="重新获取预报" title="重新获取预报"><i data-icon="sync"></i><span id="time">更新中</span></button>
@@ -26,13 +34,19 @@
 <div class="shell">
   <div id="notice" role="status" hidden></div>
   <main id="main"><div class="loading">YUKIMI …</div></main>
-  <footer><span>气象数据由 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 提供 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 经时段汇总</span><span id="tz">雪场当地时间</span><button id="mobileGuide" data-dialog="method"><i data-icon="info"></i><span>预报说明</span></button></footer>
+  <footer><span>气象数据由 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 提供 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 经时段汇总</span><span id="tz">雪场当地时间</span><button id="mobileGuide" data-dialog="method"><i data-icon="info"></i><span>预报说明</span></button>
+    <button id="legal" data-dialog="about">免责声明与相关协议</button>
+  </footer>
 </div>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <div class="dialogtop"><h2 id="aboutTitle">免责声明与相关协议</h2><button class="close" aria-label="关闭" data-close><i data-icon="close"></i></button></div>
+  <div class="read"></div>
+</dialog>
 <dialog id="method" aria-labelledby="methodtitle">
   <div class="dialogtop"><h2 id="methodtitle">预报说明</h2><button class="close" aria-label="关闭" data-close><i data-icon="close"></i></button></div>
   <div class="read"></div>
 </dialog>
 <dialog id="chooser" aria-labelledby="chooseTitle"><div class="dialogtop"><h2 id="chooseTitle">添加雪场</h2><button class="close" aria-label="关闭" data-close><i data-icon="close"></i></button></div><div class="filter"><input type="search" id="query" aria-label="搜索雪场" placeholder="输入中文、英文或日文名称" autocomplete="off" autofocus><div class="filters"><div id="countries"></div><div class="pick"><select aria-label="筛选地区" id="area"></select><i data-icon="down"></i></div></div></div><div id="choices"></div></dialog>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>

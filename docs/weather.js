@@ -29,23 +29,36 @@ export function epoch(r,day,h=0){
  }
  return value;
 }
-export function api(list){
- const points=list.flatMap(pts);
+// The browser requests one elevation. Offline fixtures contain all three.
+function selected(r,level){
+ if(level===null)return pts(r);
+ if(![0,1,2].includes(level))throw Error('未知海拔');
+ return [pts(r)[level]];
+}
+// Two past UTC days cover overnight snow. One extra forecast day covers
+// local midnight in western time zones, including the final accumulation.
+function forecastDays(days){
+ if(![7,15].includes(days))throw Error('预报范围异常');
+ return days+1;
+}
+export function api(list,level=null,days=15){
+ const points=list.flatMap(r=>selected(r,level));
  if(!list.length||list.some(r=>western(r)!==western(list[0])))throw Error('不能合并不同模式');
  return 'https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({
   latitude:points.map(a=>a[0]),longitude:points.map(a=>a[1]),elevation:points.map(a=>a[2]),
   hourly:vars,models:ids(western(list[0])),timezone:'GMT',wind_speed_unit:'kmh',temperature_unit:'celsius',
-  precipitation_unit:'mm',past_days:2,forecast_days:16
+  precipitation_unit:'mm',past_days:2,forecast_days:forecastDays(days)
  });
 }
-export function validate(r,raw, ts) {
-  const points=pts(r);
+export function validate(r,raw,ts,level=null,days=15) {
+  const points=selected(r,level);
+  const hours=(2+forecastDays(days))*24;
   if(!Array.isArray(raw)||raw.length!==points.length||!num(ts))throw Error('预报点数量异常');
   const start=Math.floor(ts/86400000)*86400000-48*HOUR;
-  const expected=Array.from({length:432},(_,i)=>new Date(start+i*HOUR).toISOString().slice(0,16));
+  const expected=Array.from({length:hours},(_,i)=>new Date(start+i*HOUR).toISOString().slice(0,16));
   for (const [i,rec] of raw.entries()) {
     const h=rec?.hourly;
-    if(rec?.utc_offset_seconds!==0||rec.elevation!==points[i][2]||h?.time?.length!==432||
+    if(rec?.utc_offset_seconds!==0||rec.elevation!==points[i][2]||h?.time?.length!==hours||
       expected.some((k,j)=>k!==h.time[j])) throw Error('数据时间或海拔不符');
     for(const key of vars.slice(0,3)){
       if(!ids(western(r)).some(id=>h[key+'_'+id]?.slice(48,72).some(num)))throw Error('核心预报数据暂缺');
@@ -53,7 +66,7 @@ export function validate(r,raw, ts) {
     for (const id of ids(western(r))) for(const [n,key] of vars.entries()) {
       const field=key+'_'+id, arr=h[field];
       if(!arr?.some(num))continue;
-      if(arr.length!==432||rec.hourly_units?.[field]!==['cm','°C','km/h','km/h','wmo code'][n])
+      if(arr.length!==hours||rec.hourly_units?.[field]!==['cm','°C','km/h','km/h','wmo code'][n])
         throw Error('单位或时次不符');
     }
   }

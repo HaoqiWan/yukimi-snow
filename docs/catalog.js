@@ -1,3 +1,7 @@
+// Resort database · Open Database License 1.0 · https://opendatacommons.org/licenses/odbl/1-0/
+// Geographic data from OpenSkiData / OpenSkiMap.org, © OpenStreetMap contributors,
+// Skimap.org, Who’s On First and © Mapterhorn. See THIRD_PARTY_NOTICES.md.
+// https://www.openstreetmap.org/copyright · https://openskidata.org/#license
 export const resorts=[
 {"name":"二世谷","place":"北海道","en":"Niseko Grand Hirafu","lift":"https://www.grand-hirafu.jp/snow/status/","points":[[42.872,140.664,1200],[42.8678,140.681,730],[42.8635,140.6981,260]],"id":"hirafu","jp":"ニセコ東急 グラン・ヒラフ 二世古 比罗夫 大比罗夫 大比羅夫 新雪谷","group":"北海道","base":260,"top":1200,"region":"北海道"},
 {"name":"喜乐乐","place":"北海道","en":"Kiroro","lift":"https://www.kiroro.co.jp/dashboard/","points":[[43.061,141.029,1180],[43.064,141.01,850],[43.06736,140.99035,520]],"id":"kiroro","jp":"キロロ","group":"北海道","base":520,"top":1180,"region":"北海道"},

@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test checks/engine.test.mjs checks/timeline.test.mjs checks/units.test.mjs checks/display.test.mjs"
-  }
+    "test": "node --test checks/engine.test.mjs checks/timeline.test.mjs checks/units.test.mjs checks/display.test.mjs checks/store.test.mjs"
+  },
+  "license": "MIT"
 }
