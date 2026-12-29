@@ -1,3 +1,5 @@
+<p align="center"><strong>简体中文</strong> &nbsp; · &nbsp; <a href="README.en.md">English</a> &nbsp; · &nbsp; <a href="README.ja.md">日本語</a></p>
+
 <p align="center">
   <a href="https://haoqiwan.github.io/yukimi-snow/"><img width="100%" src="media/cover.svg" alt="YUKIMI · 日本与北美雪场预报，覆盖 384 个雪场及滑区"></a>
 </p>
@@ -44,6 +46,8 @@ YUKIMI 把日本、美国和加拿大 **384 个雪场及滑区** 的预报放在
 
 ## 语言与单位
 
+说明文档有中文、英文和日文三个版本。网站界面支持中文和英文。
+
 右上角的 **EN / 中文** 与 **公制 / 英制** 可以分别切换。手机上用 **cm / in** 切换整套单位。浏览器会记住选择，也能用链接分享当前显示方式。
 
 | 试用 | 新雪 | 气温 | 风速与阵风 | 海拔 |
@@ -55,7 +59,7 @@ YUKIMI 把日本、美国和加拿大 **384 个雪场及滑区** 的预报放在
 
 可以用中文、英文或日文搜索，也可以按国家和地区筛选。点单场标题可换一座山，点「＋ 添加雪场」保留已有选择，点行尾的 × 移除。列表保存在当前浏览器中。选好后，复制地址栏链接就能分享同一组雪场。
 
-已为 **238** 个雪场及滑区配上来自雪场、滑雪区或运营方官网的标志。暂未核实的只显示名称和地点。可查阅[标志来源清单](docs/logo-sources.json)，或查看 [Brighton 和 APPI 的对比](https://haoqiwan.github.io/yukimi-snow/?compare=brighton,appi&days=7&level=mid&bars=8h&lang=zh&units=metric)。
+已为 **238** 个雪场及滑区配上来自雪场、滑雪区或运营方官网的标志。暂未核实的只显示名称和地点。[标志来源清单](docs/logo-sources.json)记录了图片出处，不能作为转载授权。可查看 [Brighton 和 APPI 的对比](https://haoqiwan.github.io/yukimi-snow/?compare=brighton,appi&days=7&level=mid&bars=8h&lang=zh&units=metric)。
 
 | 地区 | 雪场及滑区 | 直接查看预报 |
 | :--- | ---: | :--- |
@@ -87,7 +91,7 @@ YUKIMI 通过 [Open-Meteo](https://open-meteo.com/en/docs) 获取 [ECMWF IFS](ht
 | 气温与风速 | 多日图显示全天高低温和日间最大风速。分时图显示时段起点的气温和时段内的最大风速。 |
 
 > [!NOTE]
-> 新雪指预计落下的雪量，实际雪深还会受压实、风吹和融化影响。山地格点预报可能无法区分相邻雪坡。缆车开停以雪场公告为准。
+> 新雪指预计落下的雪量，实际雪深还会受压实、风吹和融化影响。山地格点预报可能无法区分相邻雪坡。缆车开停以雪场公告为准。如显示历史快照，请核对年份和获取时间。出行前另查当地气象预警和雪崩公报。
 
 <details>
 <summary><strong>计算示例、雪水比和更新频率</strong></summary>
@@ -139,7 +143,13 @@ GitHub Pages 从 `main` 分支的 `/docs` 目录发布。浏览器直接请求�
 
 气象数据由 [Open-Meteo](https://open-meteo.com/) 及其上游气象机构提供，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。YUKIMI 进行了时段汇总、模式聚合和单位换算。免费接口用于非商业项目，另见[使用条款](https://open-meteo.com/en/terms)。
 
-雪场信息参考各雪场官网、[SnowJapan](https://www.snowjapan.com/)、[Hakuba Valley](https://www.hakubavalley.com/)、[志贺高原](https://www.shigakogen-ski.or.jp/)、[Ski Utah](https://www.skiutah.com/resorts)、[Ski California](https://skicalifornia.org/resorts)、[PNSAA](https://pnsaa.org/membership/member-resorts/)、[Ski Idaho](https://www.skiidaho.us/resorts/faq) 和 [CWSAA](https://cwsaa.org/cwsaa-members/bc-yukon-alpine-nordic-division/)。部分位置和海拔来自 [OpenSkiMap](https://openskimap.org/)，© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)、Skimap.org。雪场目录数据库按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
+雪场信息参考各雪场官网、[SnowJapan](https://www.snowjapan.com/)、[Hakuba Valley](https://www.hakubavalley.com/)、[志贺高原](https://www.shigakogen-ski.or.jp/)、[Ski Utah](https://www.skiutah.com/resorts)、[Ski California](https://skicalifornia.org/resorts)、[PNSAA](https://pnsaa.org/membership/member-resorts/)、[Ski Idaho](https://www.skiidaho.us/resorts/faq) 和 [CWSAA](https://cwsaa.org/cwsaa-members/bc-yukon-alpine-nordic-division/)。
+
+部分位置与海拔来自以下数据源。
+
+[OpenSkiData](https://openskidata.org/#license) / [OpenSkiMap.org](https://openskimap.org/) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Skimap.org](https://skimap.org/) · [Who's On First](https://whosonfirst.org/) · [© Mapterhorn](https://mapterhorn.com/)
+
+[雪场目录](docs/catalog.js)按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
 
 雪场标志及商标归各自权利人所有，仅用于识别雪场。YUKIMI 是独立项目。
 
