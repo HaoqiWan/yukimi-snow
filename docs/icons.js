@@ -1,4 +1,10 @@
 const paths={
+  plus:'<path d="M5 12h14M12 5v14"/>',
+  mountain:'<path d="M2 20 10 4l4 7 2-3 6 12H2Zm5-10 3 2 2-2"/>',
+  back:'<path d="m10 5-7 7 7 7M4 12h17"/>',
+  arrow:'<path d="m9 5 7 7-7 7"/>',
+  external:'<path d="M7 17 18 6M7 6h11v11"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/>',
   sync:'<path d="M20 10a8.2 8.2 0 0 0-14-4L3 9m0-5v5h5m-4 5a8.2 8.2 0 0 0 14 4l3-3m0 5v-5h-5"/>',
   pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
