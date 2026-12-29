@@ -1,4 +1,5 @@
 const paths={
+  globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>',
   plus:'<path d="M5 12h14M12 5v14"/>',
   mountain:'<path d="M2 20 10 4l4 7 2-3 6 12H2Zm5-10 3 2 2-2"/>',
   back:'<path d="m10 5-7 7 7 7M4 12h17"/>',
@@ -23,9 +24,11 @@ const paths={
 export const icon=k=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[k]+'</svg>';
 const sun='<circle cx="20" cy="18" r="7.8" fill="#ffbb39" stroke="#f5a728" stroke-width="1.4"/><path d="M20 4v3m0 22v3m14-14h-3M9 18H6m24-10-2 2m-16 16-2 2m0-20 2 2m16 16 2 2" stroke="#f5a728" stroke-width="2.6" stroke-linecap="round"/>';
 const cloud='<path d="M11.1 24A6.2 6.2 0 1 1 11.3 11.6a9.6 9.6 0 0 1 18.4 1.2A5.6 5.6 0 0 1 29.5 24Z" fill="#f8fdff" stroke="#6089ac" stroke-width="1.7"/><path d="M7 19q2 2 7 2h14q4 0 5-3.5Q34 23 29 23H11q-3 0-4-4" fill="#cce4f6"/>';
-const labels={snow:'降雪',rain:'雨',part:'晴间多云',cloud:'多云',sun:'晴',fog:'雾',storm:'雷暴',na:'暂无数据'};
+const chinese={snow:'降雪',rain:'雨',part:'晴间多云',cloud:'多云',sun:'晴',fog:'雾',storm:'雷暴',na:'暂无数据'};
+const english={snow:'Snow',rain:'Rain',part:'Partly cloudy',cloud:'Cloudy',sun:'Clear',fog:'Fog',storm:'Thunderstorm',na:'Unavailable'};
 const flake=x=>'<path d="M-3 0h6M-1.5-2.6l3 5.2M-1.5 2.6l3-5.2" stroke="#1777df" stroke-width="1.55" stroke-linecap="round" transform="translate('+x+' '+(x===20?34:30)+')"/>';
-export function weather(k){
+export function weather(k,en=false){
+  const labels=en?english:chinese;
   let body=k==='sun'?sun:k==='na'?'<path d="M14 20h12" stroke="#8192aa" stroke-width="2"/>':
     (k==='part'?'<g transform="translate(14 -1) scale(.65)">'+sun+'</g>':'')+
     '<g transform="translate(0 '+(['cloud','part'].includes(k)?4:0)+')">'+cloud+'</g>'+

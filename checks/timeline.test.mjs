@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dailyTimeline,hourlyTimeline,snowPercent} from '../docs/timeline.js';
+import {dailyTimeline,hourlyTimeline,snowPercent,splitEight} from '../docs/timeline.js';
 import {series} from '../docs/engine.js';
 import {dateAt,HOUR} from '../docs/weather.js';
 
@@ -80,5 +80,37 @@ test('single day uses the requested local date, preserving spring gaps and fall 
     assert.deepEqual(blocks.rows[0].map(p=>p.snow),[hours-21,3,3,3,3,3,3,3]);
     assert.deepEqual(blocks.rows[1].map(p=>p.snow),Array(8).fill(3));
     assert.equal(blocks.peak,Math.max(hours-21,3));
+
+    const thirds=hourlyTimeline(list,date,8);
+    assert.deepEqual(thirds.columns.map(c=>[c.hour,c.end]),[[0,8],[8,16],[16,24]]);
+    assert.deepEqual(thirds.rows[0].map(p=>p.snow),[hours-16,8,8]);
+    assert.deepEqual(thirds.rows[1].map(p=>p.snow),[8,8,8]);
+    assert.deepEqual(thirds.rows[2],[null,null,null]);
+    assert.deepEqual(thirds.rows[3],[null,null,null]);
+    assert.equal(thirds.peak,Math.max(hours-16,8));
   }
+});
+
+test('8-hour bars aggregate models per interval, distinguishing missing data and zero',()=>{
+  const ts=Date.parse('2027-01-01T00:00Z');
+  const a=Array(432).fill(0),b=a.slice(),c=a.slice();
+  // Start at index 48. The first two models disagree on when snow falls.
+  a[49]=6;b[56]=10;c[56]=2;
+  a[57]=b[57]=c[57]=null;
+  const hourly={time:['2026-12-30T00:00'],snowfall_ecmwf_ifs:a,
+    snowfall_jma_seamless:b,snowfall_gfs_seamless:c};
+  const s=series({hourly},{tz:'Etc/UTC'},ts);
+  let calls=0;
+  const counted={...s,period:(a,b)=>{calls++;return s.period(a,b)}};
+  assert.deepEqual(splitEight(null,0),[]);
+  for(const index of [-1,0.5,15,null])assert.deepEqual(splitEight(counted,index),[]);
+  assert.equal(calls,0);
+  const parts=splitEight(counted,0);
+  assert.deepEqual(parts.map(p=>[p.hour,p.end,p.snow]),[[0,8,6],[8,16,null],[16,24,0]]);
+  assert.deepEqual(parts[0].totals,[6,10,2]);
+  const chart=hourlyTimeline([counted],'2027-01-01',8);
+  assert.deepEqual(chart.rows[0],parts);
+  assert.equal(chart.peak,6);
+  assert.equal(calls,3);
+  assert.equal(splitEight(series({hourly},{tz:'Etc/UTC'},ts,14),0)[0].snow,12);
 });

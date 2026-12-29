@@ -26,21 +26,33 @@ export function dailyTimeline(seriesList,count){
   return timeline(columns,rows);
 }
 
-function localParts(s,date,step){
-  const index=s?.days.findIndex(d=>d.date===date)??-1;
-  if(index<0)return [];
-  if(step===1||s.pos(index+1)-s.pos(index)===24)return s.split(index,step);
-
-  // On DST transitions, 00–03 can cover 2 or 4 elapsed hours. Keep the local
-  // boundaries aligned and aggregate each model before taking its median.
-  const cuts=Array.from({length:9},(_,i)=>s.pos(index,i*3));
+// Use local boundaries, even when the first block gains or loses an hour
+// during a DST transition. Aggregate each model before taking its median.
+function clockParts(s,index,step){
+  const cuts=Array.from({length:24/step+1},(_,i)=>s.pos(index,i*step));
   return cuts.slice(0,-1).map((a,i)=>({
-    hour:i*3,end:(i+1)*3,...s.period(a,cuts[i+1])
+    hour:i*step,end:(i+1)*step,...s.period(a,cuts[i+1])
   }));
 }
 
+// Daily bars and the hourly view share the same three periods. A data,
+// elevation or snow-ratio change creates a new series and a fresh cache.
+const eightHourCache=new WeakMap();
+export function splitEight(s,index){
+  if(!Number.isInteger(index)||!s?.days[index])return [];
+  if(!eightHourCache.has(s))eightHourCache.set(s,[]);
+  return eightHourCache.get(s)[index]??=clockParts(s,index,8);
+}
+
+function localParts(s,date,step){
+  const index=s?.days.findIndex(d=>d.date===date)??-1;
+  if(index<0)return [];
+  if(step===1)return s.split(index,1);
+  return step===8?splitEight(s,index):clockParts(s,index,step);
+}
+
 export function hourlyTimeline(seriesList,date,step=3){
-  if(step!==1&&step!==3)throw new RangeError('Expected a 1 or 3 hour interval');
+  if(![1,3,8].includes(step))throw new RangeError('Expected a 1, 3 or 8 hour interval');
   const parts=seriesList.map(s=>localParts(s,date,step));
   const columns=[],rows=parts.map(()=>[]);
   for(let hour=0;hour<24;hour+=step){

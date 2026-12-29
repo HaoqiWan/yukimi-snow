@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="brand">
-<title id="brand">雪见 YUKIMI · 日本与北美雪场预报</title>
+<title id="brand">YUKIMI · 日本与北美雪场预报</title>
 <defs><clipPath id="edge"><rect width="1200" height="300" rx="24"/></clipPath></defs>
 <g clip-path="url(#edge)">
 <rect width="1200" height="300" fill="#dceefa"/>
@@ -160,8 +160,7 @@
 <circle cx="35.7" cy="11" r="5.7" fill="#ff663e"/>
 <path fill="#1164e9" d="M1 36 17 9a3 3 0 0 1 5.2 0l6.3 10.8 1.4-2.2a2.8 2.8 0 0 1 4.9 0L47 38H35.5l-4.6-7.9-4.5 7.9H14.6L24 22l-4.4-7.3L6.1 38H2a1.3 1.3 0 0 1-1-2Z"/>
 </g>
-<text x="168" y="127" fill="#132f4c" font-size="72" font-weight="800" letter-spacing="3">雪见</text>
-<text x="340" y="123" fill="#125ebc" font-size="49" font-weight="750" letter-spacing="6.5">YUKIMI</text>
+<text x="164" y="126" fill="#125ebc" font-size="68" font-weight="750" letter-spacing="6.5">YUKIMI</text>
 <text x="68" y="186" fill="#274969" font-size="30" font-weight="540" letter-spacing="2">日本与北美雪场预报</text>
 <g transform="translate(69 230)" fill="#385f81" font-weight="580" font-size="20">
 <circle cx="6" cy="-7" r="5" fill="#1472d8"/>
