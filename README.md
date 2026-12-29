@@ -4,27 +4,44 @@
 
 <p align="center">
   <strong><a href="https://haoqiwan.github.io/yukimi-snow/">打开雪见 ↗</a></strong>
-  &nbsp; · &nbsp; <a href="https://haoqiwan.github.io/yukimi-snow/?compare=">对比雪场</a>
-  &nbsp; · &nbsp; <a href="#选择雪场">选择雪场</a>
+  &nbsp; · &nbsp; <a href="https://haoqiwan.github.io/yukimi-snow/?compare=hirafu,happo,rusutsu&amp;days=7">七日对比</a>
+  &nbsp; · &nbsp; <a href="#选择雪场">雪场索引</a>
   &nbsp; · &nbsp; <a href="#预报怎么算">预报怎么算</a>
   &nbsp; · &nbsp; <a href="#本地运行">本地运行</a>
 </p>
 
-**明早第一趟缆车前，能下多少雪？山顶的风有多大？**
+**周末去哪滑？先选日子，再看哪座山的新雪最多。**
 
-雪见把多套气象模式的逐小时预报，整理成滑雪者关心的新雪、气温和阵风。打开后先看一个雪场的 **7 日预报**，点任意一天就能查分时变化。准备跨区出行时，还可以看 **15 日趋势**，把候选雪场逐个加到一起比较。
+雪见把日本、美国和加拿大 **384 个雪场及滑区** 的预报放在同一张图里。第一次打开只显示一个雪场。点 **＋ 添加雪场**，每加一个就多一行。横着看一座山哪天雪大，竖着看同一天哪座山雪多。
 
 <p align="center">
-  <a href="https://haoqiwan.github.io/yukimi-snow/?resort=hirafu&amp;days=7"><img src="media/niseko.jpg" width="48%" alt="二世谷七日预报，按天查看新雪、隔夜降雪、气温和阵风"></a>
-  &nbsp;
-  <a href="https://haoqiwan.github.io/yukimi-snow/?resort=hirafu&amp;days=1"><img src="media/hourly.jpg" width="48%" alt="二世谷单日预报，按一小时或三小时查看雪量和风况"></a>
+  <a href="https://haoqiwan.github.io/yukimi-snow/?compare=hirafu,happo,rusutsu&amp;days=7"><img width="100%" src="media/compare.jpg" alt="二世谷、白马八方尾根和留寿都七日逐日对比，每个雪场一行，每天一列，蓝底标出当天最多的新雪"></a>
   <br>
-  <sub>二世谷 Grand Hirafu · 2026 年 12 月 29 日页面截图 · 点击图片查看最新预报</sub>
+  <sub>二世谷 · 白马八方尾根 · 留寿都　｜　2026 年 12 月 29 日截图，点图查看最新预报</sub>
+</p>
+
+## 读懂一周的雪
+
+同一张图里的柱子共用刻度。**蓝底数字**标出每列新雪最多的雪场，紫底标出隔夜雪最多的雪场。至少两场有数据且显示值有差别时才标注，并列第一会一起标出。阵风达到 40 km/h 时标橙。
+
+| 想看什么 | 怎么点 |
+| :--- | :--- |
+| 每天去哪滑 | 选 [7 日对比](https://haoqiwan.github.io/yukimi-snow/?compare=hirafu,happo,rusutsu&days=7)，在新雪、[隔夜雪](https://haoqiwan.github.io/yukimi-snow/?compare=hirafu,happo,rusutsu&days=7&metric=night)和[阵风](https://haoqiwan.github.io/yukimi-snow/?compare=hirafu,happo,rusutsu&days=7&metric=gust)之间切换 |
+| 哪个时段下雪 | 点列头的**日期**，一起看各场当天的变化。可按 3 小时或 1 小时显示 |
+| 某个雪场的详情 | 点**雪场名**看气温、风速和阵风。点**雪量柱**直达该场当天的分时预报。点「全部雪场」回到原列表 |
+| 两周内哪几天可能下雪 | 看 [15 日趋势](https://haoqiwan.github.io/yukimi-snow/?compare=ca-whistler,ca-lake-louise,us-palisades&days=15)。手机上可左右滑动，第 8–15 日临近出发再确认 |
+
+<p align="center">
+  <a href="https://haoqiwan.github.io/yukimi-snow/?resort=hirafu&amp;days=7"><img src="media/niseko.jpg" width="48%" alt="二世谷七日详情，柱状图显示新雪，折线显示最高和最低气温"></a>
+  &nbsp;
+  <a href="https://haoqiwan.github.io/yukimi-snow/?resort=hirafu&amp;days=1"><img src="media/hourly.jpg" width="48%" alt="二世谷分时预报，按三小时查看降雪、气温、风速和阵风"></a>
+  <br>
+  <sub>二世谷 Grand Hirafu · 七日详情与单日分时预报 · 2026 年 12 月 29 日截图</sub>
 </p>
 
 ## 选择雪场
 
-点页面上方的雪场名称，可按国家和地区筛选，也可以输入中文、英文或日文。选好雪场后，用右侧的海拔菜单切换山顶、山腰和山脚。
+可以用中文、英文或日文搜索，也可以按国家和地区筛选。点单场标题可换一座山，点「＋ 添加雪场」保留已有选择，点行尾的 × 移除。列表保存在当前浏览器中。选好后，复制地址栏链接就能分享同一组雪场。
 
 | 地区 | 雪场及滑区 | 直接查看预报 |
 | :--- | ---: | :--- |
@@ -32,18 +49,14 @@
 | 美国 | 172 | [盐湖城 · 雪鸟](https://haoqiwan.github.io/yukimi-snow/?resort=snowbird&days=7) · [太浩湖](https://haoqiwan.github.io/yukimi-snow/?resort=us-palisades&days=7) · [猛犸山](https://haoqiwan.github.io/yukimi-snow/?resort=us-mammoth&days=7) · [韦尔](https://haoqiwan.github.io/yukimi-snow/?resort=us-vail&days=7) |
 | 加拿大 | 73 | [温哥华 · 柏树山](https://haoqiwan.github.io/yukimi-snow/?resort=ca-cypress&days=7) · [惠斯勒](https://haoqiwan.github.io/yukimi-snow/?resort=ca-whistler&days=7) · [露易丝湖](https://haoqiwan.github.io/yukimi-snow/?resort=ca-lake-louise&days=7) · [班夫阳光村](https://haoqiwan.github.io/yukimi-snow/?resort=ca-sunshine&days=7) |
 
-### 怎么挑滑雪日
-
-- **出发前两周**　用 [15 日趋势](https://haoqiwan.github.io/yukimi-snow/?resort=ca-whistler&days=15) 找可能降雪的几天。第 8–15 天有时只有一套完整预报，临近出发再确认。
-- **出发前一周**　用 [7 日预报](https://haoqiwan.github.io/yukimi-snow/?resort=happo&days=7) 看隔夜新雪和日间阵风。蓝条越长，当天预计新雪越多。
-- **滑雪当天**　打开 [单日预报](https://haoqiwan.github.io/yukimi-snow/?resort=appi&days=1)，在 3 小时和 1 小时之间切换。点「雪场官网」核对缆车运行公告。
-
 <details>
-<summary><strong>还没决定去哪？展开看惠斯勒、露易丝湖和太浩湖的对比示例</strong></summary>
+<summary><strong>跨时区怎么看？为什么有时多出一列？</strong></summary>
 
-[雪场对比](https://haoqiwan.github.io/yukimi-snow/?compare=) 首次打开时列表为空。点「＋ 添加雪场」逐个选择，点行尾的 × 移除，点雪场名称进入详情。列表保存在当前浏览器里。跨时区比较时，请看每行标注的当地日期。
+每个雪场从当地今天开始，预报 7 或 15 天。比如日本已经是周三，犹他州还是周二，两地的周三会排在同一列。此时七日图会有八个日期，每行仍然只有七天。分时图也按各地的钟表时间对齐。
 
-[![三个自选雪场的七日对比，2026 年 12 月 29 日页面截图](media/compare.jpg)](https://haoqiwan.github.io/yukimi-snow/?compare=)
+- **0** 表示预计无新雪，**&lt;0.1** 表示有微量降雪。
+- **–** 表示该项数据不足，**斜纹**表示该时段超出了当地预报范围。
+- 只有部分日期能和历史快照对应时，只比较重叠的日期。点「预报说明」可查各雪场的获取时间和来源。
 
 </details>
 
@@ -56,7 +69,7 @@
 | 全天新雪 | 以雪场当地午夜为界。各模式分别累计，取完整结果的中位数。缺失值不按零处理。 |
 | 隔夜新雪 | 前一天 16:00 至当天 08:00。与全天新雪有重叠，两项不能相加。 |
 | 日间阵风 | 当地 08:00 至 16:00，取各可用模式的最大阵风。橙色提示达到 40 km/h 的时段。 |
-| 多日新雪 | 从当地今天起，逐日相加。若有整天缺少可用预报，累计栏显示「–」。 |
+| 气温与风速 | 多日图显示全天高低温和日间最大风速。分时图显示时段起点的气温和时段内的最大风速。 |
 
 > [!NOTE]
 > 新雪指预计落下的雪量，实际雪深还会受压实、风吹和融化影响。山地格点预报可能无法区分相邻雪坡。缆车开停以雪场公告为准。
@@ -82,7 +95,7 @@ python3 -m http.server 8080 --directory docs
 打开 [localhost:8080](http://localhost:8080/)。用 Node.js 20 或更新版本运行离线测试。
 
 ```sh
-node --test checks/engine.test.mjs
+npm test
 ```
 
 <details>
@@ -92,10 +105,12 @@ node --test checks/engine.test.mjs
 | :--- | :--- |
 | [catalog.js](docs/catalog.js) | 雪场目录、别名、时区、参考坐标与海拔 |
 | [weather.js](docs/weather.js) | 预报请求、当地时间转换和数据校验 |
-| [engine.js](docs/engine.js) | 分时段统计、模式聚合和多日汇总 |
+| [engine.js](docs/engine.js) | 分时段统计、模式聚合和雪水比换算 |
+| [timeline.js](docs/timeline.js) | 对齐各地日期、处理夏令时重复小时、计算全图共用的雪量刻度 |
 | [store.js](docs/store.js) | 缓存、在线刷新和历史快照读取 |
-| [app.js](docs/app.js) | 选择雪场、切换视图和手动对比 |
+| [app.js](docs/app.js) | 绘制逐日与分时图、管理雪场列表和详情导航 |
 | [engine.test.mjs](checks/engine.test.mjs) | 校验 1,152 个海拔点、时区边界、模式缺失和新雪计算 |
+| [timeline.test.mjs](checks/timeline.test.mjs) | 校验跨年、跨时区、旧快照、缺测和统一刻度 |
 
 GitHub Pages 从 `main` 分支的 `/docs` 目录发布。浏览器直接请求气象数据，更新在线预报无需重新部署网站。仓库内的 [历史快照](docs/seed) 采集于 2026 年 12 月 29 日，由 [pack.mjs](checks/pack.mjs) 按组压缩。
 
