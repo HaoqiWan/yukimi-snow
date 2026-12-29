@@ -1,0 +1,8 @@
+{
+  "name": "yukimi-snow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test checks/engine.test.mjs"
+  }
+}
