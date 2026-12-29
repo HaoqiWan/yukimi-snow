@@ -1,41 +1,48 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {series,median} from '../docs/engine.js';
+import {series,median,summary} from '../docs/engine.js';
 import {resorts} from '../docs/catalog.js';
-import {ids,us,local,epoch,validate,pts,api,HOUR} from '../docs/weather.js';
+import {ids,western,country,archiveKey,local,epoch,validate,pts,api,HOUR} from '../docs/weather.js';
 import {gunzipSync} from 'node:zlib';
-const groups=[...new Set(resorts.map(r=>r.region))];
-const archives=groups.map((g,i)=>JSON.parse(gunzipSync(readFileSync(new URL('../docs/seed/region-'+i+'.bin',import.meta.url)))));
-const seed=r=>structuredClone(archives[groups.indexOf(r.region)][r.id]);
+const archives=new Map();
+const seed=r=>{
+ const key=archiveKey(resorts.indexOf(r));
+ if(!archives.has(key))archives.set(key,JSON.parse(gunzipSync(readFileSync(new URL('../docs/seed/'+key,import.meta.url)))));
+ return structuredClone(archives.get(key)[r.id]);
+};
 const jp=resorts[0],ut=resorts.find(r=>r.id==='alta');
 const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,String(x)+' != '+String(y));
-test('155 unique entries, 16 in Utah, Salt Lake 4, Hakuba 10, Shiga 18',()=>{
- assert.equal(new Set(resorts.map(r=>r.id)).size,155);
- assert.equal(resorts.filter(us).length,16);
- for(const [key,n] of [['白马山谷',10],['志贺高原',18],['盐湖城',4]])assert.equal(resorts.filter(r=>r.region===key).length,n);
+test('384 unique entries, 16 in Utah, Salt Lake 4, Hakuba 10, Shiga 18',()=>{
+ assert.equal(new Set(resorts.map(r=>r.id)).size,384);
+ assert.equal(resorts.filter(r=>r.place==='犹他州').length,16);
+ for(const [key,n] of [['白马山谷',10],['志贺高原',18],['盐湖城',4],['温哥华周边',6],['太浩湖',16]])assert.equal(resorts.filter(r=>r.region===key).length,n);
  for(const r of resorts){
   assert.ok(r.top>r.base&&r.base>0&&/^https:/.test(r.lift));
   for(const [lat,lon,el] of pts(r)){
-   assert.ok(lat>33&&lat<46&&(us(r)?lon>-115&&lon<-109:lon>130&&lon<146));
+   assert.ok(lat>30&&lat<67&&(western(r)?lon>-155&&lon<-100:lon>130&&lon<146),r.id);
    assert.ok(el>=r.base&&el<=r.top);
   }
  }
+ for(const [name,n] of [['日本',139],['美国',172],['加拿大',73]])assert.equal(resorts.filter(r=>country(r)===name).length,n);
  assert.throws(()=>api([ut,jp]));
 });
-test('Seven local days for all 465 forecast points, correct precipitation end times',()=>{
+test('Fifteen local days for all 1152 forecast points, correct precipitation end times',()=>{
  for(const r of resorts){
   const {ts,raw}=seed(r);
   validate(r,raw,ts);
   for(const record of raw){
    const s=series(record,r,ts);
-   assert.equal(s.days.length,7);
+   assert.equal(s.days.length,15);
    assert.equal(s.days[0].date,local(r,ts).slice(0,10));
    assert.equal(s.split(0,3).length,8);
+   assert.ok(s.pos(14,24)<record.hourly.time.length,r.id);
+   assert.ok(Number.isFinite(summary(s.days).total),r.id);
+   assert.equal(s.split(14,1).length,24);
    for(const [i,d] of s.days.entries()){
     assert.ok([d.snow,d.night,d.hi,d.lo,d.skiWind,d.skiGust].every(Number.isFinite),r.id);
     const a=s.pos(i),b=s.pos(i+1);
-    for(const [j,id] of ids(us(r)).entries()){
+    for(const [j,id] of ids(western(r)).entries()){
      const values=record.hourly['snowfall_'+id].slice(a+1,b+1);
      if(values.every(Number.isFinite))close(d.totals[j],values.reduce((x,y)=>x+y,0));
      else assert.equal(d.totals[j],null);
@@ -88,4 +95,21 @@ test('Reject invalid time axes, altitude or units',()=>{
  assert.throws(()=>validate(ut,raw,ts));
  raw[0].hourly_units.wind_speed_10m_ecmwf_ifs='mph';
  assert.throws(()=>validate(jp,raw,ts));
+});
+
+test('Across time zones at the international year boundary and Canada 2026 changes',()=>{
+ const t=Date.parse('2027-01-01T06:30Z');
+ for(const [id,clock] of [['ca-whistler','2026-12-31T23:30'],['ca-lake-louise','2027-01-01T00:30'],['us-mammoth','2026-12-31T22:30'],['us-vail','2026-12-31T23:30'],['hirafu','2027-01-01T15:30']]){
+   const r=resorts.find(x=>x.id===id);
+   assert.equal(local(r,t),clock);
+ }
+});
+test('15 day tail can use GFS only, but cannot make up snow when no model covers a day',()=>{
+ const {raw,ts}=seed(ut),rec=raw[0],series0=series(rec,ut,ts),a=series0.pos(14);
+ for(const model of ['icon_seamless','ecmwf_ifs'])rec.hourly['snowfall_'+model].fill(null,a);
+ const last=series0.day(14);
+ close(last.snow,last.totals[2]);
+ rec.hourly.snowfall_gfs_seamless[a+4]=null;
+ assert.equal(series0.day(14).snow,null);
+ assert.equal(summary(series(rec,ut,ts).days).total,null);
 });

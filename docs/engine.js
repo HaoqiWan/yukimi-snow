@@ -1,4 +1,4 @@
-import {ids,us,num,HOUR,vars,dateAt,epoch,local} from './weather.js';
+import {ids,western,num,HOUR,vars,dateAt,epoch,local} from './weather.js?v=2';
 export function median(xs) {
   const good=xs.filter(num).sort((a,b)=>a-b);
   const n=good.length;
@@ -12,7 +12,7 @@ const seq=(a,b,fn)=>Array.from({length:b-a},(_,i)=>fn(i+a));
 // Compute a period for each model first. An incomplete snowfall series is not a zero.
 export function series(record,r,ts,ratio=7){
   const h=record.hourly;
-  const models=ids(us(r)).map(id=>vars.map(k=>h[k+'_'+id]||[]));
+  const models=ids(western(r)).map(id=>vars.map(k=>h[k+'_'+id]||[]));
   const aggregate=(v,i,fn=median)=>fn(models.map(m=>m[v][i]));
   const snow=(a,b)=>models.map(m=>b>m[0].length-1||a<0?null:sum(seq(a+1,b+1,i=>num(m[0][i])?m[0][i]*ratio/7:null)));
   const temp=i=>aggregate(1,i),wind=i=>aggregate(2,i),gust=i=>aggregate(3,i,max);
@@ -51,5 +51,15 @@ export function series(record,r,ts,ratio=7){
     }
     return parts;
   }
-  return {now,pos,day,period,snow,days:seq(0,7,day),split};
+  return {now,pos,day,period,snow,days:seq(0,15,day),split};
+}
+export function summary(days){
+ const peak=max(days.map(d=>d.snow));
+ return {
+  total:sum(days.map(d=>d.snow)),
+  peak,peakDay:peak>0?days.find(d=>d.snow===peak).date:null,
+  gust:max(days.map(d=>d.skiGust)),wind:max(days.map(d=>d.skiWind)),
+  lo:min(days.map(d=>d.lo)),hi:max(days.map(d=>d.hi)),
+  start:days[0].date,end:days.at(-1).date
+ };
 }
